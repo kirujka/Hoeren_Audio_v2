@@ -160,8 +160,13 @@ const rng=s=>{const m=String(s).split(/[-–]/).map(Number);return[m[0],m[m.leng
 const inR=(s,n)=>{const[a,z]=rng(s);return n>=a&&n<=z};
 
 /* ---------- аудио ---------- */
+// На GitHub записи лежат в audio_teil_1…6, на ноутбуке — в папке a. Если файла нет в одном месте, ищем в другом.
+const DIRS={"124135":1,"124137":1,"124138":1,"124139":1,"140339":1,"140340":1,"153239":1,"153248":1,"153249":1,"153250":1,"153251":1,"153252":1,"321192":1,"321193":1,"321194":1,"124130":2,"124132":2,"124134":2,"140341":2,"153241":2,"153243":2,"153245":2,"158139":2,"195147":2,"317263":2,"321195":2,"335966":2,"124141":3,"136295":3,"140342":3,"158141":3,"171846":3,"195149":3,"195150":3,"153246":4,"158140":4,"158142":4,"190823":4,"278352":4,"323486":4,"124140":5,"195148":5,"195151":5,"195152":5,"195146":6};
+const inA=id=>`a/${id}.mp3`,inT=id=>DIRS[id]?`audio_teil_${DIRS[id]}/${id}.mp3`:inA(id);
+const audSrc=id=>/github\.io$/.test(location.hostname)?inT(id):inA(id);
+document.addEventListener('error',e=>{const a=e.target;if(a.tagName!=='AUDIO'||a.dataset.alt)return;a.dataset.alt=1;const id=a.dataset.id,now=a.getAttribute('src'),alt=now===inA(id)?inT(id):inA(id);if(alt===now)return;a.src=alt;a.play().catch(()=>{})},true);
 const audFor=(k,n)=>(AUD[k]||[]).filter(a=>n==null||inR(a[1],n));
-const player=(a)=>`<div class="ar"><span class="al2">№ ${esc(a[1])}</span><audio controls preload="none" src="a/${a[0]}.mp3"></audio><button class="sk" data-sk="-10" aria-label="Назад 10 секунд">−10 с</button></div>`;
+const player=(a)=>`<div class="ar"><span class="al2">№ ${esc(a[1])}</span><audio controls preload="none" data-id="${a[0]}" src="${audSrc(a[0])}"></audio><button class="sk" data-sk="-10" aria-label="Назад 10 секунд">−10 с</button></div>`;
 const audBox=(k,n,slim)=>{const A=audFor(k,n);const note=NOAUD[k];
  return `<div class="aud">${A.length?A.map(player).join(''):`<div class="noaud">${esc(note||'Аудио нет — тренируйте по голосу Edge.')}</div>`}${slim&&A.length?'':`<div class="ttsr">${(TX[k]||[]).map((b,i)=>n==null||inR(b.n,n)?playBtn(k,i):'').join('')}</div>`}</div>`};
 document.addEventListener('play',e=>{if(e.target.tagName!=='AUDIO')return;stopTTS();e.target.playbackRate=+st.spd||1;for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()},true);
@@ -269,7 +274,7 @@ function test(){
  return `<div class="tb">${head}<div id="qz">${body}</div><p><button class="pri" id="nx" hidden>Дальше →</button></p></div>`}
 
 /* ---------- Аудио без подписи ---------- */
-const extra=()=>`<div class="faq"><h2>Telefonnotiz — аудио</h2><p>Эти записи из того же архива. В сборнике они стоят в разделе «Hören und Schreiben Teil Telefonnotiz» (стр. 107–117), а не в Hören Teil 1–4. Полный тренажёр с бланком и ключами — отдельная страница «Telefonnotiz — тренажёр с аудио».</p>${EXTRA.map(e=>`<div class="ex"><b>${e[0]}</b><div><audio controls preload="none" src="a/${e[0]}.mp3" style="width:100%"></audio>${e[1]?`<div class="ruv">${esc(e[1])}</div>`:''}</div></div>`).join('')}</div>`;
+const extra=()=>`<div class="faq"><h2>Telefonnotiz — аудио</h2><p>Эти записи из того же архива. В сборнике они стоят в разделе «Hören und Schreiben Teil Telefonnotiz» (стр. 107–117), а не в Hören Teil 1–4. Полный тренажёр с бланком и ключами — отдельная страница «Telefonnotiz — тренажёр с аудио».</p>${EXTRA.map(e=>`<div class="ex"><b>${e[0]}</b><div><audio controls preload="none" data-id="${e[0]}" src="${audSrc(e[0])}" style="width:100%"></audio>${e[1]?`<div class="ruv">${esc(e[1])}</div>`:''}</div></div>`).join('')}</div>`;
 
 /* ---------- FAQ ---------- */
 const FAQ=[
