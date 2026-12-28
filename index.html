@@ -49,10 +49,10 @@ main{padding-block:20px 60px}
 .ttag{font-size:12px;opacity:.8;margin-left:6px}
 .keys{margin-top:6px;font-size:14px}.keys span{display:inline-block;background:rgba(184,245,208,.18);border:1px solid rgba(184,245,208,.5);border-radius:3px;padding:1px 7px;margin:3px 4px 0 0}
 .keys i{font-style:normal;opacity:.75}
-.sub{font:700 20px "Space Grotesk";margin-top:6px}.sub i{font:400 15px Inter;opacity:.8}
+.sub{font:700 20px "Space Grotesk",sans-serif;margin-top:6px}.sub i{font:400 15px Inter;opacity:.8}
 .aud{padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .aud .ar{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
-.aud .al2{font:700 14px "Space Grotesk"}
+.aud .al2{font:700 14px "Space Grotesk",sans-serif}
 .aud audio{width:100%;height:40px}
 .sk{min-height:40px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-size:14px}
 .noaud{font-size:14px;padding:6px 10px;background:#ffe9b3;color:#000;border-radius:4px}
@@ -65,7 +65,7 @@ main{padding-block:20px 60px}
 .pr .l{background:light-dark(#eef3fb,#17202c)}
 .pr .r{background:var(--ok)}
 .de{font-weight:600}.ruv{color:var(--mut);font-size:14px;margin-top:2px}
-.nm{font:700 15px "Space Grotesk";margin-right:4px}
+.nm{font:700 15px "Space Grotesk",sans-serif;margin-right:4px}
 .anc{margin-top:6px;font-size:14px}.al{font-size:12px;color:var(--mut);margin-right:2px}
 .ans2{font-weight:600}
 .why{margin-top:6px;font-size:13px;padding-left:8px;border-left:3px solid var(--mint)}
@@ -80,7 +80,7 @@ main{padding-block:20px 60px}
 .empty{padding:40px 0;color:var(--mut)}
 .tb{max-width:760px;margin:0 auto}
 .tb .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.tb .score{font:700 20px "Space Grotesk"}
+.tb .score{font:700 20px "Space Grotesk",sans-serif}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0}
 .q{font-size:18px;font-weight:600}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:3px;background:var(--card);border:1px solid var(--line);margin:4px 4px 0 0}
@@ -93,7 +93,32 @@ main{padding-block:20px 60px}
 details.tr{margin-top:6px}details.tr summary{cursor:pointer;color:var(--mut);min-height:32px}
 .faq{max-width:760px}.faq h2{font-size:30px;margin:10px 0 16px}.faq details{border-bottom:1px solid var(--line);padding:6px 0}.faq summary{font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center;cursor:pointer}.faq p,.faq li{margin:6px 0}
 .ex{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-@media(max-width:700px){.pr,.colh{grid-template-columns:1fr}.colh span+span{display:none}.aud .ar{grid-template-columns:1fr}}
+@media(max-width:700px){.pr,.colh{grid-template-columns:1fr}.colh span+span{display:none}.aud .ar{grid-template-columns:minmax(0,1fr) auto}.aud .al2{grid-column:1/-1}.lr .aud{padding:4px 10px}}
+/* Слушать + читать */
+.lr{border:1px solid var(--line);border-radius:10px;margin:22px 0;overflow:clip}
+.lr>header{background:var(--ink);color:var(--bg);padding:12px 16px}.lr>header h2{font-size:21px}
+.lr .aud{position:sticky;top:var(--navh,0px);z-index:3}
+.lr details.bl{border-top:1px solid var(--line)}
+.lr details.bl>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:light-dark(#eef3fb,#17202c)}
+.lr details.bl>summary::-webkit-details-marker{display:none}
+.lr details.bl>summary::before{content:"▸";font-size:20px;width:18px;flex:none}
+.lr details.bl[open]>summary::before{content:"▾"}
+.lr summary b{font:700 18px "Space Grotesk",sans-serif}
+.lr summary .hint{margin-left:auto;font-size:13px;color:var(--mut)}
+.lr details[open]>summary .hint{display:none}
+.lrg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:14px;align-items:start}
+.lrt{font-size:17px;line-height:1.6}.lrt p{margin:0 0 10px}.lrt b{font-size:14px;color:var(--mut)}
+.lrt mark{background:#ffe066;color:#000;border-radius:3px;padding:0 3px}
+.lrt mark sup{font-size:11px;font-weight:700;margin-left:2px}
+.lrq{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--card)}
+.lrq h4{margin:0 0 2px;font-size:16px}
+.op{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;padding:7px 8px;margin-top:6px;border-radius:6px;border:1px solid transparent}
+.op.y{background:var(--ok);border-color:var(--acc)}.op.y .de{font-weight:700}.op:not(.y) .de{font-weight:400}
+.op .k{font-weight:700}
+.lrq details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mut);font-size:14px}
+.oa{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+@media(max-width:800px){.lrg{grid-template-columns:1fr;gap:12px}}
+@media(min-width:801px){.lrs{position:sticky;top:calc(var(--navh,0px) + 70px)}.lrs.long{max-height:calc(100vh - var(--navh,0px) - 85px);overflow-y:auto}}
 </style>
 
 <header class="top"><div class="w">
@@ -108,7 +133,7 @@ details.tr{margin-top:6px}details.tr summary{cursor:pointer;color:var(--mut);min
 </div></header>
 
 <nav><div class="w">
- <div class="seg" id="modes"><button data-m="cards">Карточки</button><button data-m="test">Тест</button><button data-m="faq">FAQ</button></div>
+ <div class="seg" id="modes"><button data-m="read">Слушать + текст</button><button data-m="cards">Карточки</button><button data-m="test">Тест</button><button data-m="extra">Telefonnotiz (аудио)</button><button data-m="faq">FAQ</button></div>
  <div class="seg" id="teile"><button data-t="0">Все</button><button data-t="1">Teil 1</button><button data-t="2">Teil 2</button><button data-t="3">Teil 3</button><button data-t="4">Teil 4</button></div>
  <select id="vsel" aria-label="Вариант"></select>
  <label class="spd">Скорость <select id="spd"><option value="0.8">0,8×</option><option value="0.9">0,9×</option><option value="1">1×</option><option value="1.1">1,1×</option></select></label>
@@ -122,10 +147,10 @@ details.tr{margin-top:6px}details.tr summary{cursor:pointer;color:var(--mut);min
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={m:'cards',t:'0',v:'all',spd:'1'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('hb2st')||'{}'))}catch(e){}
+let st={m:'read',t:'4',v:'4-1',spd:'1'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('hb2st2')||'{}'))}catch(e){}
 let wrong=new Set();try{wrong=new Set(JSON.parse(localStorage.getItem('hb2w')||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem('hb2st',JSON.stringify(st));localStorage.setItem('hb2w',JSON.stringify([...wrong]))}catch(e){}};
+const save=()=>{try{localStorage.setItem('hb2st2',JSON.stringify(st));localStorage.setItem('hb2w',JSON.stringify([...wrong]))}catch(e){}};
 const keys=Object.keys(VARS);
 const vname=k=>`Teil ${VARS[k].t} · вариант ${VARS[k].v}${VARS[k].ai?' (ИИ-версия)':''}`;
 const sel=()=>keys.filter(k=>(st.t==='0'||String(VARS[k].t)===st.t)&&(st.v==='all'||st.v===k));
@@ -137,8 +162,8 @@ const inR=(s,n)=>{const[a,z]=rng(s);return n>=a&&n<=z};
 /* ---------- аудио ---------- */
 const audFor=(k,n)=>(AUD[k]||[]).filter(a=>n==null||inR(a[1],n));
 const player=(a)=>`<div class="ar"><span class="al2">№ ${esc(a[1])}</span><audio controls preload="none" src="a/${a[0]}.mp3"></audio><button class="sk" data-sk="-10" aria-label="Назад 10 секунд">−10 с</button></div>`;
-const audBox=(k,n)=>{const A=audFor(k,n);const note=NOAUD[k];
- return `<div class="aud">${A.length?A.map(player).join(''):`<div class="noaud">${esc(note||'Аудио нет — тренируйте по голосу Edge.')}</div>`}<div class="ttsr">${(TX[k]||[]).map((b,i)=>n==null||inR(b.n,n)?playBtn(k,i):'').join('')}</div></div>`};
+const audBox=(k,n,slim)=>{const A=audFor(k,n);const note=NOAUD[k];
+ return `<div class="aud">${A.length?A.map(player).join(''):`<div class="noaud">${esc(note||'Аудио нет — тренируйте по голосу Edge.')}</div>`}${slim&&A.length?'':`<div class="ttsr">${(TX[k]||[]).map((b,i)=>n==null||inR(b.n,n)?playBtn(k,i):'').join('')}</div>`}</div>`};
 document.addEventListener('play',e=>{if(e.target.tagName!=='AUDIO')return;stopTTS();e.target.playbackRate=+st.spd||1;for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()},true);
 
 /* ---------- голос Edge (запасной вариант) ---------- */
@@ -199,6 +224,27 @@ function card(k){const t=VARS[k].t;
 function audBoxMaybe(k,n,top){const multi=(AUD[k]||[]).length>1;if(top)return multi?'':audBox(k);return multi?audBox(k,n):''}
 const cards=()=>sel().map(card).join('')||'<p class="empty">Ничего не выбрано.</p>';
 
+/* ---------- Слушать + текст ---------- */
+const inBlock=(b,n)=>inR(b.n,n);
+function markTxt(txt,sigs){txt=txt.replace(/\s+/g,' ');const low=txt.toLowerCase();const R=[];
+ for(const [n,sg] of sigs)for(const part of String(sg||'').split(/\s*(?:…|\.\.\.|\s\/\s)\s*/)){const p=part.replace(/^[«„“"\s]+|[»“”"\s.,!?;:]+$/g,'');if(p.length<6)continue;
+  const at=low.indexOf(p.toLowerCase());if(at>=0)R.push([at,at+p.length,n])}
+ R.sort((a,b)=>a[0]-b[0]);let o='',c=0;for(const[a,z,n]of R){if(a<c)continue;o+=esc(txt.slice(c,a))+`<mark>${esc(txt.slice(a,z))}<sup>${n}</sup></mark>`;c=z}
+ return o+esc(txt.slice(c))}
+const opRow=(l,de,ru,y)=>`<div class="op${y?' y':''}"><span class="k">${y?'✓ ':''}${l}</span><div>${two(de,ru)}</div></div>`;
+const opts=(o,a)=>o?o.map((x,i)=>opRow('abc'[i]+')',x[0],x[1],i===a)).join(''):opRow('','Richtig','верно',a==='R')+opRow('','Falsch','неверно',a==='F');
+function qBox(q){const x=q[8]||{};
+ return `<div class="lrq"><h4>${q[0]}. ${esc(q[1])}</h4>${q[2]?`<div class="ruv">${esc(q[2])}</div>`:''}${opts(q[3],q[4])}${sig(q[6],q[7])}${(x.alt||[]).map(al=>`<details><summary>⚠ Другая формулировка этого вопроса</summary><div class="de">${esc(al[0])}</div><div class="ruv">${esc(al[1])}</div>${opts(al[2],al[3])}${al[4]?`<div class="ruv">${esc(al[4])}</div>`:''}</details>`).join('')}${x.warn?`<div class="no2">⚠ ${esc(x.warn)}</div>`:''}</div>`}
+function read1(k){const t=VARS[k].t,multi=(AUD[k]||[]).length>1;
+ const bl=(TX[k]||[]).map((b,i)=>{const[n0]=rng(b.n);let right,sigs;
+  if(t===2){const T=T2[k],di=T.dlg.findIndex(d=>+d[0]===n0),d=T.dlg[di];sigs=[[d[0],d[2]]];
+   right=`<div class="lrq"><h4>${d[0]}. Какое высказывание подходит?</h4><div class="ruv">${esc(d[1])}</div>${sig(d[2],d[3])}${T.sets.map((s,si)=>{const body='abcdef'.split('').filter(l=>s.s[l]).map(l=>opRow(l+')',s.s[l][0],s.s[l][1],s.m[di]===l)).join('');return T.sets.length>1?`<details${si?'':' open'}><summary>${esc(s.lbl)}: 6 высказываний</summary>${body}</details>`:body}).join('')}</div>`}
+  else{const qs=Q[k].filter(q=>inBlock(b,q[0]));sigs=qs.map(q=>[q[0],q[6]]);right=qs.map(qBox).join('')}
+  const ttl=b.title||(t===2?'Диалог':'Разговор');
+  return `${multi?audBox(k,n0,1):''}<details class="bl"><summary><b>№ ${nice(b.n)}</b> <span>${esc(ttl)}</span><span class="hint">текст и ответы</span></summary><div class="lrg"><div class="lrt">${b.turns.map(u=>`<p>${u[0]?`<b>${esc(u[0])}:</b> `:''}${markTxt(u[1],sigs)}</p>`).join('')}</div><div class="lrs${t===3||t===2?' long':''}">${right}</div></div></details>`}).join('');
+ return `<section class="lr">${vcHead(k)}${multi?'':audBox(k,null,1)}${bl}</section>`}
+const read=()=>`<p class="ruv" style="margin:0 0 8px">Включите запись и нажмите на плашку с номером: слева откроется полный текст, справа — все варианты ответа, верный отмечен ✓. <mark style="background:#ffe066;color:#000;padding:0 3px;border-radius:3px">Жёлтым</mark> в тексте выделена фраза, которая даёт ответ, рядом номер вопроса.</p><div class="oa"><button class="sec" id="opall">Открыть все тексты</button><button class="sec" id="clall">Закрыть все</button></div>${sel().map(read1).join('')||'<p class="empty">Ничего не выбрано.</p>'}`;
+
 /* ---------- Тест ---------- */
 let pool=[],pi=0,sc=0,done=0,onlyWrong=false;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -227,6 +273,7 @@ const extra=()=>`<div class="faq"><h2>Telefonnotiz — аудио</h2><p>Эти 
 
 /* ---------- FAQ ---------- */
 const FAQ=[
+["Как слушать и одновременно читать текст?",`<p>Режим «Слушать + текст»: выберите Teil и вариант, включите запись, нажмите на плашку с номером. Откроются полный текст и варианты ответа, верный отмечен ✓. Плеер остаётся вверху экрана, пока вы читаете.</p>`],
 ["Как этим пользоваться?",`<ol><li>Выберите Teil и один вариант. Сначала прочитайте «Узнать по» — это первые слова и имена, по которым вариант узнаётся с начала записи.</li><li>Включите запись и смотрите в правую колонку: на фразе «прозвучит» ставьте ответ.</li><li>Прочитайте ✗ Ловушку: это неверный вариант, который тоже звучит в записи. Именно на нём теряются баллы.</li><li>Потом «Тест» по этому варианту — со звуком, варианты перемешаны.</li><li>Раз в неделю — тест «Все», затем «Только ошибки».</li></ol>`],
 ["Как устроен Hören на экзамене?",`<ul><li><b>Teil 1</b> (22–27): 3 разговора на работе, к каждому richtig/falsch + вопрос a/b/c.</li><li><b>Teil 2</b> (28–31): 4 коротких диалога — 6 высказываний, 2 лишние.</li><li><b>Teil 3</b> (32–35): один длинный доклад или совещание, 4 вопроса a/b/c.</li><li><b>Teil 4</b> (36–40): 5 сообщений на автоответчике, по вопросу a/b/c к каждому.</li></ul><p>В первый раз было 30 из 60, проходной — 36.</p>`],
 ["Что такое «прозвучит» и «ловушка»?",`<p><b>Прозвучит</b> — фраза из записи, которая даёт ответ. Её учим, а не букву: буквы на экзамене переставляют.</p><p><b>Ловушка</b> — неверный вариант, слова которого тоже есть в записи, но с отрицанием, о другом человеке или о другом времени. Типично для Teil 4: «срочно нужно» говорит клиент, а не тот, кто звонит.</p>`],
@@ -236,11 +283,11 @@ const FAQ=[
 ["Где хранятся мои ошибки?",`<p>В памяти браузера на этом устройстве. На другое устройство они не переносятся.</p>`]];
 const faq=()=>`<div class="faq"><h2>Вопросы и ответы</h2>${FAQ.map(f=>`<details><summary>${f[0]}</summary>${f[1]}</details>`).join('')}</div>`;
 
-function draw(){stopTTS();for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.m===st.m);
+function draw(){stopTTS();if(!['read','cards','test','faq','extra'].includes(st.m)||(st.m==='extra'&&!EXTRA.length))st.m='read';for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.m===st.m);
  for(const b of document.querySelectorAll('#teile button'))b.setAttribute('aria-pressed',b.dataset.t===st.t);
  const hide=st.m==='faq'||st.m==='extra';$('#teile').style.display=$('#vsel').style.display=hide?'none':'';
- if(!['cards','test','faq','extra'].includes(st.m))st.m='cards';
- $('#out').innerHTML=st.m==='cards'?cards():st.m==='faq'?faq():st.m==='extra'?extra():test();save()}
+ 
+ $('#out').innerHTML=st.m==='read'?read():st.m==='cards'?cards():st.m==='faq'?faq():st.m==='extra'?extra():test();save()}
 $('#spd').value=st.spd||'1';
 $('#spd').addEventListener('change',e=>{st.spd=e.target.value;for(const a of document.querySelectorAll('audio'))a.playbackRate=+st.spd;save()});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;if(st.m==='test')build();draw()});
@@ -250,6 +297,7 @@ $('#out').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.sk){const a=b.parentElement.querySelector('audio');if(a)a.currentTime=Math.max(0,a.currentTime+ +b.dataset.sk);return}
  if(b.classList.contains('play')){speak(b.dataset.pk,+b.dataset.pi,b);return}
+ if(b.id==='opall'||b.id==='clall'){for(const d of document.querySelectorAll('details.bl'))d.open=b.id==='opall';return}
  if(b.id==='rst'||b.id==='rst2'){build();draw();return}
  if(b.id==='ow'){onlyWrong=!onlyWrong;build();draw();return}
  if(b.id==='nx'){pi++;draw();window.scrollTo(0,0);return}
@@ -259,7 +307,9 @@ $('#out').addEventListener('click',e=>{
   const fb=$('#fb');if(fb)fb.hidden=false;for(const d of qz.querySelectorAll('.card details'))d.open=true;
   $('#nx').hidden=false;$('#nx').focus();save();document.querySelector('.score').textContent=`${sc} / ${done}`}
 });
-fillSel();build();draw();
+{const xb=document.querySelector('#modes [data-m="extra"]');if(xb&&!EXTRA.length)xb.remove()}
+const navH=()=>{const n=document.querySelector('nav');document.documentElement.style.setProperty('--navh',getComputedStyle(n).position==='sticky'?n.offsetHeight+'px':'0px')};addEventListener('resize',navH);
+fillSel();build();draw();navH();
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
