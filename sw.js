@@ -1,6 +1,6 @@
 const AC='hb2-audio-v1';
-const C='hoeren-b2-v8';
-const F=['./','index.html','data.js','tx.js','hdata.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='hoeren-b2-v9';
+const F=['./','index.html','data.js','tx.js','txru.js','hdata.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 // cache:'reload' — брать файлы с сервера, а не старую копию из кэша браузера
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hoeren-b2')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

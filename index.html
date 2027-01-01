@@ -119,6 +119,10 @@ details.tr{margin-top:6px}details.tr summary{cursor:pointer;color:var(--mut);min
 .oa{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
 @media(max-width:800px){.lrg{grid-template-columns:1fr;gap:12px}}
 @media(min-width:801px){.lrs{position:sticky;top:calc(var(--navh,0px) + 70px)}.lrs.long{max-height:calc(100vh - var(--navh,0px) - 85px);overflow-y:auto}}
+.sn{margin:0 0 9px}.sn .d{display:block}.sn .r{display:block;font-size:14.5px;line-height:1.4;color:var(--mut)}
+.spk{font-size:14px;font-weight:700;color:var(--mut);margin:12px 0 3px}.spk:first-child{margin-top:0}
+.turn{border-left:3px solid var(--line);padding-left:10px;margin-bottom:10px}
+.noru .sn .r,.noru .spk .r1{display:none}
 </style>
 
 <header class="top"><div class="w">
@@ -142,6 +146,7 @@ details.tr{margin-top:6px}details.tr summary{cursor:pointer;color:var(--mut);min
 
 <script src="data.js"></script>
 <script src="tx.js"></script>
+<script src="txru.js"></script>
 <script src="hdata.js"></script>
 <script>
 {
@@ -202,7 +207,10 @@ function speak(k,i,btn){
  if(!qs.length)return;btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.classList.add('on');btn.textContent='■ Стоп';playing=`${k}|${i}`;
  qs[qs.length-1].onend=()=>{if(playing===`${k}|${i}`)stopTTS()};for(const u of qs)speechSynthesis.speak(u)}
 
-const txBox=(k,n)=>(TX[k]||[]).map(b=>n==null||inR(b.n,n)?`<details class="tx"><summary>Текст записи № ${nice(b.n)}${b.title?' · '+esc(b.title):''} (DE)</summary><div class="txs">${b.turns.map(t=>`<p>${t[0]?`<b>${esc(t[0])}:</b> `:''}${esc(t[1])}</p>`).join('')}</div></details>`:'').join('');
+const SPK={Chef:'шеф',Chefin:'шеф (женщина)',Kundin:'клиентка',Verkäufer:'продавец',Frau:'женщина',Herr:'мужчина','Frau 1':'женщина 1','Frau 2':'женщина 2','Herr 1':'мужчина 1','Herr 2':'мужчина 2',Teamleiter:'руководитель команды',Lieferant:'поставщик','Kollegin 1':'коллега 1','Kollegin 2':'коллега 2','Kollegin 3':'коллега 3',Leiter:'ведущий',Leiterin:'ведущая','1 Azubi':'ученик 1','2 Azubi':'ученик 2',TN:'участник','TN 1':'участник 1','TN 2':'участник 2','TN 3':'участник 3'};
+// текст записи: под каждым немецким предложением — русское
+const bi=(k,b,sigs)=>{const R=TXR[k][TX[k].indexOf(b)];return b.turns.map((u,i)=>`${u[0]?`<div class="spk">${esc(u[0])}${SPK[u[0]]?` <span class="r1">(${SPK[u[0]]})</span>`:''}</div>`:''}<div class="${u[0]?'turn':''}">${R[i].map(z=>`<div class="sn"><span class="d" lang="de">${markTxt(z[0],sigs||[])}</span><span class="r" lang="ru">${esc(z[1])}</span></div>`).join('')}</div>`).join('')};
+const txBox=(k,n)=>(TX[k]||[]).map(b=>n==null||inR(b.n,n)?`<details class="tx"><summary>Текст записи № ${nice(b.n)}${b.title?' · '+esc(b.title):''} (немецкий + русский)</summary><div class="txs">${bi(k,b)}</div></details>`:'').join('');
 
 let total=0;for(const k in Q)total+=Q[k].length;for(const k in T2)total+=T2[k].dlg.length;
 $('#cnt').textContent=total;$('#vcnt').textContent=keys.length;
@@ -258,9 +266,9 @@ function read1(k){const t=VARS[k].t,multi=(AUD[k]||[]).length>1;
    right=`<div class="lrq"><h4>${d[0]}. Какое высказывание подходит?</h4><div class="ruv">${esc(d[1])}</div>${sig(d[2],d[3])}${T.sets.map((s,si)=>{const body='abcdef'.split('').filter(l=>s.s[l]).map(l=>opRow(l+')',s.s[l][0],s.s[l][1],s.m[di]===l)).join('');return T.sets.length>1?`<details${si?'':' open'}><summary>${esc(s.lbl)}: 6 высказываний</summary>${body}</details>`:body}).join('')}</div>`}
   else{const qs=Q[k].filter(q=>inBlock(b,q[0]));sigs=qs.map(q=>[q[0],q[6]]);right=qs.map(qBox).join('')}
   const ttl=b.title||(t===2?'Диалог':'Разговор');
-  return `${multi?audBox(k,n0,1):''}<details class="bl"><summary><b>№ ${nice(b.n)}</b> <span>${esc(ttl)}</span><span class="hint">текст и ответы</span></summary><div class="lrg"><div class="lrt">${b.turns.map(u=>`<p>${u[0]?`<b>${esc(u[0])}:</b> `:''}${markTxt(u[1],sigs)}</p>`).join('')}</div><div class="lrs${t===3||t===2?' long':''}">${right}</div></div></details>`}).join('');
+  return `${multi?audBox(k,n0,1):''}<details class="bl"><summary><b>№ ${nice(b.n)}</b> <span>${esc(ttl)}</span><span class="hint">текст и ответы</span></summary><div class="lrg"><div class="lrt">${bi(k,b,sigs)}</div><div class="lrs${t===3||t===2?' long':''}">${right}</div></div></details>`}).join('');
  return `<section class="lr">${vcHead(k)}${multi?'':audBox(k,null,1)}${bl}</section>`}
-const read=()=>`<p class="ruv" style="margin:0 0 8px">Включите запись и нажмите на плашку с номером: слева откроется полный текст, справа — все варианты ответа, верный отмечен ✓. <mark style="background:#ffe066;color:#000;padding:0 3px;border-radius:3px">Жёлтым</mark> в тексте выделена фраза, которая даёт ответ, рядом номер вопроса.</p><div class="oa"><button class="sec" id="opall">Открыть все тексты</button><button class="sec" id="clall">Закрыть все</button>${canDl?'<button class="sec" id="dlaud">⬇ Скачать аудио</button>':''}</div><div class="no2" id="dlmsg" role="status"></div>${sel().map(read1).join('')||'<p class="empty">Ничего не выбрано.</p>'}`;
+const read=()=>`<p class="ruv" style="margin:0 0 8px">Включите запись и нажмите на плашку с номером: слева откроется полный текст с переводом под каждым предложением, справа — все варианты ответа, верный отмечен ✓. <mark style="background:#ffe066;color:#000;padding:0 3px;border-radius:3px">Жёлтым</mark> в тексте выделена фраза, которая даёт ответ, рядом номер вопроса.</p><div class="oa"><button class="sec" id="opall">Открыть все тексты</button><button class="sec" id="clall">Закрыть все</button><button class="sec" id="rubtn">${st.ru==='0'?'Показать перевод':'Скрыть перевод'}</button>${canDl?'<button class="sec" id="dlaud">⬇ Скачать аудио</button>':''}</div><div class="no2" id="dlmsg" role="status"></div>${sel().map(read1).join('')||'<p class="empty">Ничего не выбрано.</p>'}`;
 
 /* ---------- Тест ---------- */
 let pool=[],pi=0,sc=0,done=0,onlyWrong=false;
@@ -290,7 +298,7 @@ const extra=()=>`<div class="faq"><h2>Telefonnotiz — аудио</h2><p>Эти 
 
 /* ---------- FAQ ---------- */
 const FAQ=[
-["Как слушать и одновременно читать текст?",`<p>Режим «Слушать + текст»: выберите Teil и вариант, включите запись, нажмите на плашку с номером. Откроются полный текст и варианты ответа, верный отмечен ✓. Плеер остаётся вверху экрана, пока вы читаете.</p>`],
+["Как слушать и одновременно читать текст?",`<p>Режим «Слушать + текст»: выберите Teil и вариант, включите запись, нажмите на плашку с номером. Откроются полный текст с русским переводом под каждым предложением и варианты ответа, верный отмечен ✓. Плеер остаётся вверху экрана, пока вы читаете.</p>`],
 ["Как этим пользоваться?",`<ol><li>Выберите Teil и один вариант. Сначала прочитайте «Узнать по» — это первые слова и имена, по которым вариант узнаётся с начала записи.</li><li>Включите запись и смотрите в правую колонку: на фразе «прозвучит» ставьте ответ.</li><li>Прочитайте ✗ Ловушку: это неверный вариант, который тоже звучит в записи. Именно на нём теряются баллы.</li><li>Потом «Тест» по этому варианту — со звуком, варианты перемешаны.</li><li>Раз в неделю — тест «Все», затем «Только ошибки».</li></ol>`],
 ["Как устроен Hören на экзамене?",`<ul><li><b>Teil 1</b> (22–27): 3 разговора на работе, к каждому richtig/falsch + вопрос a/b/c.</li><li><b>Teil 2</b> (28–31): 4 коротких диалога — 6 высказываний, 2 лишние.</li><li><b>Teil 3</b> (32–35): один длинный доклад или совещание, 4 вопроса a/b/c.</li><li><b>Teil 4</b> (36–40): 5 сообщений на автоответчике, по вопросу a/b/c к каждому.</li></ul><p>В первый раз было 30 из 60, проходной — 36.</p>`],
 ["Что такое «прозвучит» и «ловушка»?",`<p><b>Прозвучит</b> — фраза из записи, которая даёт ответ. Её учим, а не букву: буквы на экзамене переставляют.</p><p><b>Ловушка</b> — неверный вариант, слова которого тоже есть в записи, но с отрицанием, о другом человеке или о другом времени. Типично для Teil 4: «срочно нужно» говорит клиент, а не тот, кто звонит.</p>`],
@@ -304,7 +312,7 @@ function draw(){stopTTS();if(!['read','cards','test','faq','extra'].includes(st.
  for(const b of document.querySelectorAll('#teile button'))b.setAttribute('aria-pressed',b.dataset.t===st.t);
  const hide=st.m==='faq'||st.m==='extra';$('#teile').style.display=$('#vsel').style.display=hide?'none':'';
  
- $('#out').innerHTML=st.m==='read'?read():st.m==='cards'?cards():st.m==='faq'?faq():st.m==='extra'?extra():test();save();if(canDl)dlShow()}
+ $('#out').classList.toggle('noru',st.ru==='0');$('#out').innerHTML=st.m==='read'?read():st.m==='cards'?cards():st.m==='faq'?faq():st.m==='extra'?extra():test();save();if(canDl)dlShow()}
 $('#spd').value=st.spd||'1';
 $('#spd').addEventListener('change',e=>{st.spd=e.target.value;for(const a of document.querySelectorAll('audio'))a.playbackRate=+st.spd;save()});
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;if(st.m==='test')build();draw()});
@@ -314,6 +322,7 @@ $('#out').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.sk){const a=b.parentElement.querySelector('audio');if(a)a.currentTime=Math.max(0,a.currentTime+ +b.dataset.sk);return}
  if(b.classList.contains('play')){speak(b.dataset.pk,+b.dataset.pi,b);return}
+ if(b.id==='rubtn'){st.ru=st.ru==='0'?'1':'0';$('#out').classList.toggle('noru',st.ru==='0');b.textContent=st.ru==='0'?'Показать перевод':'Скрыть перевод';save();return}
  if(b.id==='dlaud'){alertDl('');dlRun();return}
  if(b.id==='opall'||b.id==='clall'){for(const d of document.querySelectorAll('details.bl'))d.open=b.id==='opall';return}
  if(b.id==='rst'||b.id==='rst2'){build();draw();return}
